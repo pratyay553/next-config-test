@@ -1,0 +1,162 @@
+/* Badge hover effect */
+.badge-hover {
+  position: relative;
+}
+
+.badge-hover:hover {
+  background-color: rgba(167, 139, 250, 0.15);
+  border-color: rgba(167, 139, 250, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(167, 139, 250, 0.2);
+}
+
+/* Heading hover effect with text glow */
+.heading-hover {
+  background: linear-gradient(90deg, #000, #a78bfa, #000) no-repeat;
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.heading-hover:hover {
+  animation: textGlow 0.6s ease-in-out;
+}
+
+@keyframes textGlow {
+  0% {
+    background-position: 200% 0;
+    filter: drop-shadow(0 0 0px rgba(167, 139, 250, 0));
+  }
+  50% {
+    background-position: 0% 0;
+    filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.5));
+  }
+  100% {
+    background-position: -200% 0;
+    filter: drop-shadow(0 0 0px rgba(167, 139, 250, 0));
+  }
+}
+
+/* Primary button enhanced hover */
+.primary-btn {
+  position: relative;
+  box-shadow: 0 4px 15px rgba(167, 139, 250, 0.3);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(167, 139, 250, 0.5);
+}
+
+.primary-btn:active {
+  transform: translateY(-1px) scale(1);
+}
+
+/* Secondary button enhanced hover */
+.secondary-btn {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.secondary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(167, 139, 250, 0.25);
+  background-color: rgba(167, 139, 250, 0.05);
+}
+
+.secondary-btn:active {
+  transform: translateY(0);
+}
+
+/* Stats card hover effect */
+.stat-card {
+  padding: 1.5rem 1rem;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), rgba(167, 139, 250, 0));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px) scale(1.05);
+  background-color: rgba(167, 139, 250, 0.08);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+/* Animation for icon spin */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spinSlow 3s linear infinite;
+}
+
+/* Ripple effect on button click */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Gradient animation on hover */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.primary-btn:hover {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
